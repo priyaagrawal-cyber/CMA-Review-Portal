@@ -75,7 +75,8 @@ Everything under `tools/`, `server/`, `schema/` and `prompts/` (except `tools/cm
 
 - To change something for CMA only: add an entry to `port/rules.mjs` (the exact CA text and the CMA text to put in its place), then run the port.
 - To bring in the CA review's latest tools: `node port/port-from-ca.mjs --from "<CA Review folder>"` (add `--dry` to see first what would change). It reads the CA folder's last commit and never writes to it. If an entry in `port/rules.mjs` no longer matches the CA code, it stops and names the entry; fix the entry and run it again. Then `npm install` if `package.json` changed, `npm run validate`, `npm run build`, and commit with the CA commit it printed.
-- `port/ported-from.json` records the CA commit this copy was last made from. `node port/left.mjs` lists the word "chapter" still standing in page text.
+- `port/ported-from.json` records the CA commit this copy was last made from.
+- After a port, three checks: `node port/left.mjs` lists the word "chapter" still standing in the programs' quoted text (only program names should be left); after `npm run build`, `node port/pages-left.mjs` lists it where it is still shown on the built pages, and `node port/pages-scripts.mjs` checks that every script on the built pages still reads as a program.
 - CMA's own programs go in `tools/cma/`. They are never touched by a port.
 
 Not brought over, because they read the CA Portal's own data: importing a master question bank, the CA lecture-video and website-feature imports, and the writers' briefs for particular CA papers. The Videos and Features menus are there but empty until CMA has such data.
