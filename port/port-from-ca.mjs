@@ -100,7 +100,10 @@ function rewordProgram(src, file, review) {
     const note = review && kind !== "comment" && looksLikeScript(piece)
       ? (t, i, len) => review.push(`${file}: …${t.slice(Math.max(0, i - 70), i).replace(/\n/g, "⏎")}【${t.slice(i, i + len)}】${t.slice(i + len, i + len + 50).replace(/\n/g, "⏎")}…`)
       : null;
-    out += src.slice(at, a) + reword(piece, note);
+    // The bare word as a counting noun is page text too: noun: "chapters" ("12 of 46 chapters"), plural(n, "chapter").
+    const before = src.slice(Math.max(0, a - 40), a - 1);
+    const counted = kind === "string" && /^chapters?$/.test(piece) && (/\bnoun:\s*$/.test(before) || /\bplural\([^()]*,\s*$/.test(before));
+    out += src.slice(at, a) + (counted ? piece.replace("chapter", "module") : reword(piece, note));
     at = b;
   }
   return out + src.slice(at);

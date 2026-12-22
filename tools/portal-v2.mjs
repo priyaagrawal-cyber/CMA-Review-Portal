@@ -1,5 +1,5 @@
 // The portal's new look (owner, Dec 2026; tried out first in the one-file trial): a short top bar
-// (Academic review · For Checker · Videos · More · search · help), a Snapshot as the home page,
+// (CMA academic review · For Checker · Videos · More · search · help), a Snapshot as the home page,
 // one unit everywhere (questions), and every number a link to exactly those questions.
 //
 // build-site.mjs calls navHtml() for the top bar of every page and buildV2() once at the end for
@@ -80,7 +80,7 @@ const GROUP = {
 export function navHtml({ r, active, navCount, videoCount = {}, featureCount = {} }) {
   const on = (g) => GROUP[g].includes(active) ? ' class="on"' : "";
   const a = (t) => active === t;
-  return `<header class="top"><a class="brand" href="${r}index.html" title="Snapshot">Academic review</a><span class="cyc" title="The review cycle shown. Earlier cycles are under More, Archive.">${CYCLE}</span>`
+  return `<header class="top"><a class="brand" href="${r}index.html" title="Snapshot">CMA academic review</a><span class="cyc" title="The review cycle shown. Earlier cycles are under More, Archive.">${CYCLE}</span>`
     + `<details class="navdd"><summary${on("checker")}>For Checker ▾</summary><div class="ddm">`
     + item(`${r}rule.html`, "To rule", "Questions waiting for your ruling", navCount.rule ? plural(navCount.rule, "question") : "", { on: a("To rule") })
     + item(`${r}spot.html`, "CMA spot check", "Check 10 questions ChatGPT changed", "", { on: a("CMA spot check") })
@@ -142,7 +142,7 @@ export function buildV2(ctx) {
     const act = (a) => L.chapters.filter((ch) => ch.active && ch.level === lvl && ch.next.action === a).length;
     const signCh = act("signoff"), applyCh = act("apply");
     const chs = L.chapters.filter((ch) => ch.active && ch.level === lvl).length;
-    return `<div class="sbox"><h3>${esc(lvl)}</h3><div class="small muted">${plural(chs, "chapter")}</div><div class="sbig">${Number(qs.length).toLocaleString("en-IN")}<small>questions</small></div>`
+    return `<div class="sbox"><h3>${esc(lvl)}</h3><div class="small muted">${plural(chs, "module")}</div><div class="sbig">${Number(qs.length).toLocaleString("en-IN")}<small>questions</small></div>`
       + `<div class="ssplit"><i class="g1" style="flex:${c.none}"></i><i class="g2" style="flex:${c.rev}"></i>${c.held ? `<i class="g4" style="flex:${c.held}"></i>` : ""}<i class="g3" style="flex:${c.rule}"></i></div>`
       + `<div class="srow"><span><em class="sdot g1"></em>Nothing to decide</span>${num(c.none, L_("none", { level: lvl }))}</div>`
       + `<div class="srow"><span><em class="sdot g2"></em>Reviewed</span>${num(c.rev, L_("rev", { level: lvl }))}</div>`
@@ -190,7 +190,7 @@ var P=new URLSearchParams(location.search),st=P.get("st")||"rule",lim=50;
 var T={rule:["To rule","Every question waiting for a ruling. View opens it in full, with its findings and the buttons to rule."],rev:["Reviewed by ChatGPT or a reviewer","Questions whose findings have all been decided. Each names who decided it."],none:["Nothing to decide","Questions with nothing open: no model raised a problem, or what was raised is settled."],held:["With ChatGPT","Findings waiting for ChatGPT's resolver pass; they come to To rule after it."],gpt:["Changed by ChatGPT","Every question ChatGPT changed or wrote."],canote:["CMA notes","Every question a CMA has written a note on, whatever its state."],search:["Find a question","Questions whose number, ID or wording matches what you typed. Q95 finds question 95 of every module; pick a module to narrow it."],spot:["CMA spot check · all modules","10 questions ChatGPT changed, picked at random from those no CMA has checked yet, across the modules chosen. View opens each in full with Mark as checked by CMA and the CMA note."]};
 if(st==="rev"&&P.get("rev"))T.rev=["Reviewed by a reviewer","Questions where a reviewer (a person) decided at least one finding. The filter shows one reviewer's questions."];
 var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-document.getElementById("lt").textContent=(T[st]||T.rule)[0];document.getElementById("ll").textContent=(T[st]||T.rule)[1];document.title=(T[st]||T.rule)[0]+" · Academic review";
+document.getElementById("lt").textContent=(T[st]||T.rule)[0];document.getElementById("ll").textContent=(T[st]||T.rule)[1];document.title=(T[st]||T.rule)[0]+" · CMA academic review";
 fetch("qindex.json").then(function(r){return r.json()}).then(UNPACK).then(function(Q){
 var f={level:P.get("level")||"",subject:P.get("subject")||"",chapter:P.get("chapter")||"",who:P.get("who")||"",q:P.get("q")||""};
 function base(x){if(st==="search"){var s=f.q.trim().toLowerCase(),m=/^q *([0-9]+)$/.exec(s);if(m)return String(x.n)===String(+m[1]);if(/^[0-9]+$/.test(s)&&String(x.n)===String(+s))return true;return s.length>1&&(x.id.toLowerCase().indexOf(s)>=0||x.s.toLowerCase().indexOf(s)>=0)}

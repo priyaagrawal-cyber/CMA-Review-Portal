@@ -131,7 +131,7 @@ ${register}</section>`;
   const withEdition = L.chapters.filter((c) => levelsSeen.has(c.level));
   const startLevel = LEVELS.find((l) => levelsSeen.has(l)) || "";
   const bar = sections.length ? filterBar({
-    id: "latbar", rows: "#latest [data-fk]", count: "#latest table.latch tbody tr", noun: "chapters", scope: "#latest",
+    id: "latbar", rows: "#latest [data-fk]", count: "#latest table.latch tbody tr", noun: "modules", scope: "#latest",
     none: `No edition change is recorded for this choice. So far one is recorded for ${[...levelsSeen].join(", ")} only. Choose another option, or Reset.`,
     controls: lscList(withEdition, { level: startLevel, key: chapterSlug }),
   }) : "";

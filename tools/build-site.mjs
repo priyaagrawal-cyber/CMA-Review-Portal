@@ -323,7 +323,7 @@ document.addEventListener("toggle",function(e){var d=e.target;if(!d.classList||!
 function page({ title, body, depth = 0, active = "" }) {
   const r = rel(depth);
   const nav = navHtml({ r, active, navCount, videoCount, featureCount });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Academic review</title><style>${CSS}</style><script>${FILTER_JS}</script></head><body>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · CMA academic review</title><style>${CSS}</style><script>${FILTER_JS}</script></head><body>
 ${nav}<main>${body}</main>${caseData(body)}
 <script>
 // ?one=<question id>: show only that question's card, for the panel on the Module review page.
@@ -394,7 +394,7 @@ const subjectHref = (level, subject, depth = 0) => `${rel(depth)}subjects/${subj
 <div class="cards">${cards}</div>${CRITERIA_NOTE ? `<p class="small muted">${esc(CRITERIA_NOTE)}</p>` : ""}
 ${attention ? `<h2>Needs attention (${attnList.length})</h2>${attention}` : "<h2>Needs attention</h2><p class=small>Nothing is waiting.</p>"}
 <h2>All modules</h2>
-${filterBar({ id: "tfilters", rows: "#tracker tbody tr", noun: "chapters", shown: `${startRows} of ${L.chapters.length} modules`, controls: [...lscList(L.chapters, { level: startLevel, levelText: (l) => `${l}${L.scope.includes(l) ? "" : " (paused)"}` }), fsearch("Search", "Subject, module, status or next step…")] })}
+${filterBar({ id: "tfilters", rows: "#tracker tbody tr", noun: "modules", shown: `${startRows} of ${L.chapters.length} modules`, controls: [...lscList(L.chapters, { level: startLevel, levelText: (l) => `${l}${L.scope.includes(l) ? "" : " (paused)"}` }), fsearch("Search", "Subject, module, status or next step…")] })}
 <table id="tracker"><thead><tr><th>Level</th><th>Subject</th><th>Module</th><th class="n">Qs</th><th>Status</th><th>Next step</th><th>Last round</th><th>Fails</th><th class="n">Open</th></tr></thead><tbody>${rows}</tbody></table>`;
   const pick = `<script>document.addEventListener("DOMContentLoaded",function(){var F=window.fbar,bar=document.getElementById("tfilters");if(!F||!bar)return;function fromHash(){var h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}if(h)F.set(bar,{level:h,subject:"",chapter:""})}fromHash();window.addEventListener("hashchange",fromHash)});</script>`;
   writeFileSync(join(DIST, "tracker.html"), page({ title: "Tracker", body: body + pick + `<p class="small muted">Criteria: ${esc(CRITERIA_SHORT)} · built ${esc(L.built_on)}</p>`, active: "Tracker" }), "utf8");
@@ -1253,7 +1253,7 @@ document.addEventListener("cachange",count);pick()});</script>`;
   const subjectTable = (lvl, s) => `<section class="crvsub${lvl === startLevel ? "" : " fhide"}" data-fgroup><h2><span class="lvltag">${esc(lvl)}</span>${esc(s)}</h2><table class="crvidx"><thead><tr><th>Module</th><th class="n">Questions</th><th class="n">OK</th><th class="n">With a finding</th><th class="n">Changed by ChatGPT</th><th class="n">To rule</th><th class="n">Checked by CMA</th><th>Status</th></tr></thead>${secGroups(reviewIndex.filter((r) => r.ch.level === lvl && r.ch.subject === s)).map((g) => `<tbody data-fgroup>${g[0].ch.section_full ? `<tr class="sechead"><th colspan="8">${esc(g[0].ch.section_full)}</th></tr>` : ""}${g.map((r) => `<tr data-fk="${esc(chapterSlug(r.ch))}" data-rad="${r.rad ? 1 : 0}"><td><a href="review/${chapterSlug(r.ch)}.html"><b>${esc(r.ch.chapter)}</b></a></td><td class="n">${r.total}</td><td class="n">${r.ok}</td><td class="n">${r.find}</td><td class="n">${r.gpt}</td><td class="n">${r.rad ? `<a class="tag warn" href="review/${chapterSlug(r.ch)}.html?show=rule">${r.rad} to rule</a>` : ""}</td><td class="n">${r.ca || ""}</td><td class="small">${esc(r.ch.status)}</td></tr>`).join("")}</tbody>`).join("")}</table></section>`;
   const tables = LEVELS.map((lvl) => [...new Set(reviewIndex.filter((r) => r.ch.level === lvl).map((r) => r.ch.subject))].map((s) => subjectTable(lvl, s)).join("")).join("");
   const withRule = reviewIndex.filter((r) => r.rad).length;
-  const bar = filterBar({ id: "crvbar", rows: "table.crvidx tbody tr[data-fk]", noun: "chapters", scope: "#crvlist", none: "No module matches these filters. Choose another option, or Reset.", controls: [
+  const bar = filterBar({ id: "crvbar", rows: "table.crvidx tbody tr[data-fk]", noun: "modules", scope: "#crvlist", none: "No module matches these filters. Choose another option, or Reset.", controls: [
     ...lscList(idxChapters, { level: startLevel, key: chapterSlug, levelText, levelCls: "w-l" }),
     fsel("Show", { "data-f": "test", "data-name": "show" }, fopt("", "All modules", { selected: true }) + fopt("rad=1", `With questions to rule (${withRule})`, { k: "rule" }), { cls: "w-l" }),
   ] });
@@ -1289,7 +1289,7 @@ fromHash();window.addEventListener("hashchange",fromHash)});
   const groups = [...new Set(toRule.map((r) => `${r.ch.level}|${r.ch.subject}`))].map((k) => k.split("|"));
   const sevLine = (decs) => ["critical", "major", "minor"].map((s) => [s, decs.filter((d) => d.severity === s).length]).filter(([, n]) => n).map(([s, n]) => `${sevTag(s)} ${n}`).join(" ");
   const body = `<h1>To rule</h1><div class="tools"><a class="gbtn" href="rule/all.html">Show every question to rule, all modules at once</a><span class="small muted">every question in full, one below the other, with its findings and the buttons to rule; filters for level, subject, module, severity, problem and ChatGPT changes</span></div><p class="lead">Modules with findings waiting for your ruling, by subject. Open a module to see every open finding with its whole question, and sort them by severity or kind of problem. A module leaves this list once every finding in it is ruled.</p>
-${groups.length ? `${filterBar({ rows: "table.rlist tbody tr", noun: "chapters", scope: "#rulelist", controls: lscList(toRule.map((r) => r.ch)) })}<div id="rulelist">${groups.map(([lvl, s]) => `<section data-fgroup><h2><span class="lvltag">${esc(lvl)}</span>${esc(s)}</h2><table class="rlist"><tbody>${toRule.filter((r) => r.ch.level === lvl && r.ch.subject === s).sort((a, b) => a.ch.chapter_no - b.ch.chapter_no).map(({ ch, decs }) => `<tr data-chapter="${esc(ch.key)}"><td>${secTag(ch)}<a href="rule/${chapterSlug(ch)}.html"><b>${esc(ch.chapter)}</b></a></td><td class="n">${decs.length} open</td><td>${sevLine(decs)}</td><td class="small muted">${esc(MODEL_NAME[L.rounds[ch.last_round]?.auditor] || "")} stage</td></tr>`).join("")}</tbody></table></section>`).join("")}</div>` : '<p class="small muted">Nothing is waiting for a ruling.</p>'}`;
+${groups.length ? `${filterBar({ rows: "table.rlist tbody tr", noun: "modules", scope: "#rulelist", controls: lscList(toRule.map((r) => r.ch)) })}<div id="rulelist">${groups.map(([lvl, s]) => `<section data-fgroup><h2><span class="lvltag">${esc(lvl)}</span>${esc(s)}</h2><table class="rlist"><tbody>${toRule.filter((r) => r.ch.level === lvl && r.ch.subject === s).sort((a, b) => a.ch.chapter_no - b.ch.chapter_no).map(({ ch, decs }) => `<tr data-chapter="${esc(ch.key)}"><td>${secTag(ch)}<a href="rule/${chapterSlug(ch)}.html"><b>${esc(ch.chapter)}</b></a></td><td class="n">${decs.length} open</td><td>${sevLine(decs)}</td><td class="small muted">${esc(MODEL_NAME[L.rounds[ch.last_round]?.auditor] || "")} stage</td></tr>`).join("")}</tbody></table></section>`).join("")}</div>` : '<p class="small muted">Nothing is waiting for a ruling.</p>'}`;
   writeFileSync(join(DIST, "rule.html"), page({ title: "To rule", body, active: "To rule" }), "utf8");
 }
 
@@ -1376,7 +1376,7 @@ ${list.length ? `${bar}${RULE_FILTER_JS}<p class="small muted" id="rshown"></p><
     return `<section data-fgroup><h2><span class="lvltag">${esc(lvl)}</span>${esc(lvl)}</h2><p class="small">${levelTotals(lv)}</p>${subs.map((s) => `<section data-fgroup><h3>${esc(s)}</h3><table class="rlist">${head}<tbody>${lv.filter((r) => r.ch.subject === s).sort((a, b) => a.ch.chapter_no - b.ch.chapter_no).map(row).join("")}</tbody></table></section>`).join("")}</section>`;
   }).join("");
   const body = `<h1>Reviewed</h1><p class="lead">Questions whose findings at the current stage are all ruled, by anyone: ChatGPT (as the resolver), the Academic Lead or another reviewer. They leave <a href="rule.html">To rule</a> and wait here for approval: the accepted fixes are applied and the module moves to the next model. The <b>Ruled by</b> columns count the questions each one ruled; a question ruled by two counts under both. Open a module to edit a question or change a ruling; a changed ruling sends the question back to To rule.</p>
-${sections ? `${filterBar({ rows: "table.rlist tbody tr", noun: "chapters", scope: "#revlist", controls: lscList(reviewedList.map((r) => r.ch)) })}<div id="revlist">${sections}</div>` : '<p class="small muted">No question is fully ruled at the current stage yet.</p>'}`;
+${sections ? `${filterBar({ rows: "table.rlist tbody tr", noun: "modules", scope: "#revlist", controls: lscList(reviewedList.map((r) => r.ch)) })}<div id="revlist">${sections}</div>` : '<p class="small muted">No question is fully ruled at the current stage yet.</p>'}`;
   writeFileSync(join(DIST, "reviewed.html"), page({ title: "Reviewed", body, active: "Reviewed" }), "utf8");
 }
 
@@ -1464,7 +1464,7 @@ ${list.map((r) => { const ch = chOf(r); return `<tr class="srt" data-round="${es
 <div class="card"><h3>Status</h3>Moves by itself as each step finishes. Change it on the Tracker's drop-down if you need to; your choice holds until the module's next step happens.</div></div>
 
 ${beyondOpen ? `<p class="next-step">The ${beyondOpen} open <code>SYL-01</code> flags ("beyond the ICMAI material") are sorted into groups on <a href="beyond.html"><b>Beyond ICMAI</b></a>, where whole groups can be kept in one step.</p>` : ""}
-${filterBar({ id: "todobar", rows: "#todo li[data-chapter]", noun: "chapters", scope: "#todo", none: false, controls: lscList(active.filter((ch) => listed.has(ch.key))) })}
+${filterBar({ id: "todobar", rows: "#todo li[data-chapter]", noun: "modules", scope: "#todo", none: false, controls: lscList(active.filter((ch) => listed.has(ch.key))) })}
 <div id="todo">${blocks.map(([title, chs, phrase, intro]) => block(title, chs, phrase, intro)).join("\n")}</div>`;
   writeFileSync(join(DIST, "todo.html"), page({ title: "To do", body, active: "To do" }), "utf8");
 }
@@ -1493,7 +1493,7 @@ writeFileSync(join(DIST, "admin.html"), page({ title: "Team", body: `<h1>Team</h
 {
   const md = readFileSync(join(ROOT, "CLAUDE.md"), "utf8");
   const guide = `<h2>Finding your way</h2><table class="ql"><tbody>
-<tr><th>Academic review</th><td>The name at the top left opens the <b>Snapshot</b>: one card per level. Every number is a number of questions, and opens exactly those questions.</td></tr>
+<tr><th>CMA academic review</th><td>The name at the top left opens the <b>Snapshot</b>: one card per level. Every number is a number of questions, and opens exactly those questions.</td></tr>
 <tr><th>For Checker</th><td><b>To rule</b> (questions waiting for your ruling), <b>CMA spot check</b> (10 of ChatGPT's changes at random), the <b>Checked by CMA list</b>, <b>CMA notes</b>, <b>Reviewed</b> and <b>Findings</b>.</td></tr>
 <tr><th>Videos</th><td><b>Videos to review</b>: the subject specialist checks a random sample of each paper (10%, at least 5 videos), Good or Not good. When the sample is good, the paper moves to <b>Ready for student portal upload</b> by itself; a video marked Not good stays out until replaced. If the sample finds a problem, the Academic Lead checks 5 more at random or releases the rest.</td></tr>
 <tr><th>Features</th><td>The website's module features, one review page each: <b>Formula and section sheets</b> (with ChatGPT's points, our decisions, and the <b>For CMA list</b> to rule on), <b>How to get these marks</b> and <b>Past ICMAI questions</b>. Level, paper, module. As for videos, a reviewer checks a random sample of each paper (10%, at least 5 modules), Good or Needs change; when the sample is good the paper is ready by itself, and a module marked Needs change stays out until fixed. If the sample finds a change, the Academic Lead checks 5 more at random or releases the rest.</td></tr>

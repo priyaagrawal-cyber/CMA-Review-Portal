@@ -43,7 +43,7 @@ export class Repo {
     // needs a committer. The container has no Git identity, so without this the rebase stops half
     // way and the portal's rulings never reach GitHub.
     if (!(await this.git("config", "user.email")).stdout.trim()) {
-      await this.git("config", "user.name", "Academic review portal");
+      await this.git("config", "user.name", "CMA academic review portal");
       await this.git("config", "user.email", "portal@cma-academic-review");
     }
     await this.abortStuckRebase();
@@ -79,7 +79,7 @@ export class Repo {
     const status = await this.git("status", "--porcelain");
     if (!status.stdout.trim()) return { ok: true, nothing: true };
     const author = `${user.name || user.id} <${user.email}>`;
-    const r = await this.git("-c", "user.name=Academic review portal", "-c", "user.email=portal@cma-academic-review", "commit", "-q", `--author=${author}`, "-m", message);
+    const r = await this.git("-c", "user.name=CMA academic review portal", "-c", "user.email=portal@cma-academic-review", "commit", "-q", `--author=${author}`, "-m", message);
     if (r.code !== 0) return { ok: false, out: r.stdout + r.stderr };
     const sha = (await this.git("rev-parse", "--short", "HEAD")).stdout.trim();
     return { ok: true, sha };

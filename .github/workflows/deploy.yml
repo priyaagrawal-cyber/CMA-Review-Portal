@@ -41,14 +41,14 @@ jobs:
       - run: node tools/build-site.mjs
       # The portal's own pushes (rulings, edits) need no new server: the running one has them already.
       # Redeploying on each of them replaced the server in the middle of people's work.
-      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'CMA academic review portal' }}
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
-      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'CMA academic review portal' }}
         uses: google-github-actions/setup-gcloud@v2
       - name: Deploy to Cloud Run behind IAP
-        if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+        if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'CMA academic review portal' }}
         run: |
           gcloud run deploy cma-academic-review \
             --source . \

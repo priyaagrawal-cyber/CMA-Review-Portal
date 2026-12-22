@@ -105,6 +105,11 @@ export const EDITS = {
     ],
   ],
 
+  "tools/stage-pack.mjs": [
+    // Its own temporary folder, so a CMA pack and a CA pack staged on one laptop never share one.
+    ['join(tmpdir(), "ca-audit", round)', 'join(tmpdir(), "cma-audit", round)'],
+  ],
+
   "tools/criteria.mjs": [
     // CMA's criteria name each paper in full, so no paper borrows another's rows.
     ['const CRITERIA_SUBJECT = { "Advanced Accounting": "Accounting" };', "const CRITERIA_SUBJECT = {};"],
@@ -207,6 +212,9 @@ export const EDITS = {
 // ---- Phrases changed before the word rules run (every file) -----------------------------------
 export const PHRASES = [
   ["Chartered Accountancy", "Cost and Management Accountancy"],
+  // The portal's name, so nobody takes it for the CA portal (top bar, page titles, sign-in page,
+  // and the name the portal commits under, which deploy.yml also checks).
+  ["Academic review", "CMA academic review"],
   ["chapter-wise", "module-wise"],
   ["Per-chapter", "Per-module"],
 ];

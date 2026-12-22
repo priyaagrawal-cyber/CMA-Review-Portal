@@ -19,7 +19,7 @@ if (!round || !existsSync(join(ROUNDS, round, "pack"))) {
   process.exit(1);
 }
 const src = join(ROUNDS, round);
-const dst = join(tmpdir(), "ca-audit", round);
+const dst = join(tmpdir(), "cma-audit", round);
 mkdirSync(dst, { recursive: true });
 for (const f of readdirSync(join(src, "pack"))) copyFileSync(join(src, "pack", f), join(dst, f));
 await ensureMaterial(round);
