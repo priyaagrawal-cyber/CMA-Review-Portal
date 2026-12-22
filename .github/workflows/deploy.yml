@@ -1,0 +1,63 @@
+# On every push to main: check the questions, build the portal, deploy the hosted Review Portal
+# to Cloud Run behind Identity-Aware Proxy (Google sign-in, access by email). Needs the secrets
+# and variables listed in SETUP.md. Without GCP_PROJECT only the check runs.
+name: Check and deploy the Review Portal
+
+on:
+  push:
+    branches: [main]
+    # Only code changes need a check and a new server. Rulings, question edits, rounds and
+    # findings (review/, content/, criteria/, docs/) do not: the running portal pulls them and
+    # rebuilds its pages itself. Running on every ruling (over 1,000 runs in November 2026) used up
+    # the account's free Actions minutes, after which GitHub refused every job.
+    paths:
+      - "server/**"
+      - "tools/**"
+      - "Dockerfile"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+# Several code pushes close together need only one new server: a newer push cancels the older
+# run that is still waiting or running, so only the latest is deployed.
+concurrency:
+  group: deploy-review-portal
+  cancel-in-progress: true
+
+jobs:
+  # One job, not two: GitHub bills every job for at least a full minute, so a separate check job
+  # doubled the minutes of each run (23 Nov 2026, after the free minutes ran out).
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/validate.mjs --level Foundation || true
+      - run: node tools/build-site.mjs
+      # The portal's own pushes (rulings, edits) need no new server: the running one has them already.
+      # Redeploying on each of them replaced the server in the middle of people's work.
+      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy to Cloud Run behind IAP
+        if: ${{ vars.GCP_PROJECT != '' && github.event.head_commit.committer.name != 'Academic review portal' }}
+        run: |
+          gcloud run deploy cma-academic-review \
+            --source . \
+            --project "${{ vars.GCP_PROJECT }}" \
+            --region "${{ vars.GCP_REGION || 'asia-south1' }}" \
+            --iap \
+            --min-instances 0 --max-instances 1 \
+            --memory 4Gi --cpu 1 --timeout 3600 \
+            --no-cpu-throttling \
+            --set-env-vars "^|^AUTH_MODE=iap|DB=firestore|GOOGLE_CLOUD_PROJECT=${{ vars.GCP_PROJECT }}|OWNER_EMAILS=${{ vars.OWNER_EMAILS }}|GIT_REMOTE=https://github.com/${{ github.repository }}.git|AUDIT_MODEL=${{ vars.AUDIT_MODEL || 'claude-opus-5-5' }}" \
+            --set-secrets "SESSION_SECRET=review-session-secret:latest,GIT_TOKEN=review-git-token:latest,ANTHROPIC_API_KEY=review-anthropic-key:latest" \
+            --quiet

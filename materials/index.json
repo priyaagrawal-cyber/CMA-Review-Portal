@@ -1,0 +1,424 @@
+{
+ "note": "ICMAI study material per module. We link and read; we never store or reproduce it. Drive copies follow the layout in config.json. Built from syllabus/cma.json by tools/cma/materials.mjs: change that file, not this one.",
+ "built_on": "2026-12-22",
+ "chapters": [
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Laws and Business Communication",
+   "paper": "1",
+   "section": "A",
+   "chapter_no": 1,
+   "chapter": "Module 1: Introduction",
+   "sources": [
+    {
+     "title": "Module 1: Introduction",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "file": "Paper1_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 9,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Laws and Business Communication",
+   "paper": "1",
+   "section": "A",
+   "chapter_no": 2,
+   "chapter": "Module 2: Indian Contracts Act, 1872",
+   "sources": [
+    {
+     "title": "Module 2: Indian Contracts Act, 1872",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "file": "Paper1_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 47,
+     "to": 146
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Laws and Business Communication",
+   "paper": "1",
+   "section": "A",
+   "chapter_no": 3,
+   "chapter": "Module 3: Sale of Goods Act, 1930",
+   "sources": [
+    {
+     "title": "Module 3: Sale of Goods Act, 1930",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "file": "Paper1_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 147,
+     "to": 186
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Laws and Business Communication",
+   "paper": "1",
+   "section": "A",
+   "chapter_no": 4,
+   "chapter": "Module 4: Negotiable Instruments Act, 1881",
+   "sources": [
+    {
+     "title": "Module 4: Negotiable Instruments Act, 1881",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "file": "Paper1_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 187,
+     "to": 216
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Laws and Business Communication",
+   "paper": "1",
+   "section": "B",
+   "chapter_no": 5,
+   "chapter": "Module 5: Business Communication",
+   "sources": [
+    {
+     "title": "Module 5: Business Communication",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "file": "Paper1_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 219,
+     "to": 296
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Financial and Cost Accounting",
+   "paper": "2",
+   "section": "A",
+   "chapter_no": 1,
+   "chapter": "Module 1: Accounting Fundamentals",
+   "sources": [
+    {
+     "title": "Module 1: Accounting Fundamentals",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf",
+     "file": "Paper2_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 9,
+     "to": 172
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Financial and Cost Accounting",
+   "paper": "2",
+   "section": "A",
+   "chapter_no": 2,
+   "chapter": "Module 2: Accounting for Special Transactions",
+   "sources": [
+    {
+     "title": "Module 2: Accounting for Special Transactions",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf",
+     "file": "Paper2_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 173,
+     "to": 240
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Financial and Cost Accounting",
+   "paper": "2",
+   "section": "A",
+   "chapter_no": 3,
+   "chapter": "Module 3: Preparation of Final Accounts",
+   "sources": [
+    {
+     "title": "Module 3: Preparation of Final Accounts",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf",
+     "file": "Paper2_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 241,
+     "to": 290
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Financial and Cost Accounting",
+   "paper": "2",
+   "section": "B",
+   "chapter_no": 4,
+   "chapter": "Module 4: Fundamentals of Cost Accounting",
+   "sources": [
+    {
+     "title": "Module 4: Fundamentals of Cost Accounting",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf",
+     "file": "Paper2_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 293,
+     "to": 332
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "A",
+   "chapter_no": 1,
+   "chapter": "Module 1: Arithmetic",
+   "sources": [
+    {
+     "title": "Module 1: Arithmetic",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 9,
+     "to": 96
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "A",
+   "chapter_no": 2,
+   "chapter": "Module 2: Algebra",
+   "sources": [
+    {
+     "title": "Module 2: Algebra",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 97,
+     "to": 196
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "A",
+   "chapter_no": 3,
+   "chapter": "Module 3: Calculus - Application in Business",
+   "sources": [
+    {
+     "title": "Module 3: Calculus - Application in Business",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 197,
+     "to": 256
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "B",
+   "chapter_no": 4,
+   "chapter": "Module 4: Statistical Representation of Data",
+   "sources": [
+    {
+     "title": "Module 4: Statistical Representation of Data",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 259,
+     "to": 292
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "B",
+   "chapter_no": 5,
+   "chapter": "Module 5: Measures of Central Tendency and Dispersion",
+   "sources": [
+    {
+     "title": "Module 5: Measures of Central Tendency and Dispersion",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 293,
+     "to": 372
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "B",
+   "chapter_no": 6,
+   "chapter": "Module 6: Correlation and Regression",
+   "sources": [
+    {
+     "title": "Module 6: Correlation and Regression",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 373,
+     "to": 418
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "B",
+   "chapter_no": 7,
+   "chapter": "Module 7: Probability",
+   "sources": [
+    {
+     "title": "Module 7: Probability",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 419,
+     "to": 450
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Mathematics and Statistics",
+   "paper": "3",
+   "section": "B",
+   "chapter_no": 8,
+   "chapter": "Module 8: Index Numbers and Time Series",
+   "sources": [
+    {
+     "title": "Module 8: Index Numbers and Time Series",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "file": "Paper3_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 451,
+     "to": 488
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Economics and Management",
+   "paper": "4",
+   "section": "A",
+   "chapter_no": 1,
+   "chapter": "Module 1: Basic Concepts",
+   "sources": [
+    {
+     "title": "Module 1: Basic Concepts",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "file": "Paper4_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 9,
+     "to": 96
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Economics and Management",
+   "paper": "4",
+   "section": "A",
+   "chapter_no": 2,
+   "chapter": "Module 2: Forms of Market",
+   "sources": [
+    {
+     "title": "Module 2: Forms of Market",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "file": "Paper4_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 97,
+     "to": 122
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Economics and Management",
+   "paper": "4",
+   "section": "A",
+   "chapter_no": 3,
+   "chapter": "Module 3: Money and Banking",
+   "sources": [
+    {
+     "title": "Module 3: Money and Banking",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "file": "Paper4_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 123,
+     "to": 166
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Economics and Management",
+   "paper": "4",
+   "section": "A",
+   "chapter_no": 4,
+   "chapter": "Module 4: Economic and Business Environment",
+   "sources": [
+    {
+     "title": "Module 4: Economic and Business Environment",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "file": "Paper4_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 167,
+     "to": 184
+    }
+   ]
+  },
+  {
+   "level": "Foundation",
+   "subject": "Fundamentals of Business Economics and Management",
+   "paper": "4",
+   "section": "B",
+   "chapter_no": 5,
+   "chapter": "Module 5: Fundamentals of Management",
+   "sources": [
+    {
+     "title": "Module 5: Fundamentals of Management",
+     "unit": null,
+     "url": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "file": "Paper4_07042026.pdf",
+     "edition": "CMA Foundation (Syllabus 2022)",
+     "from": 187,
+     "to": 336
+    }
+   ]
+  }
+ ]
+}

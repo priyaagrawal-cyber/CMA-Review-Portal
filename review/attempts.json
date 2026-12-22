@@ -1,0 +1,17 @@
+{
+  "note": "The exam attempts a question can be tagged with, in ICMAI's own names. ICMAI holds its examinations in June and December. A question with no \"attempts\" list applies to every attempt here. Tag a question only where ICMAI's material differs between attempts, and record the difference in this file. Not checked yet: whether the Foundation study material differs between June 2027 and December 2027. Before each new attempt, look at ICMAI's study-material page again (the link is below) and add the attempt.",
+  "attempts": [
+    {
+      "name": "June 2027",
+      "level": "Foundation",
+      "material": "Syllabus 2022 study material: the four paper PDFs listed in syllabus/cma.json, as ICMAI's study-material page showed them on 17 Dec 2026",
+      "source": "https://icmai.in/ClntStudents/StudyMaterials/1"
+    },
+    {
+      "name": "December 2027",
+      "level": "Foundation",
+      "material": "Not announced yet; expected to follow the same study material",
+      "source": "https://icmai.in/ClntStudents/StudyMaterials/1"
+    }
+  ]
+}

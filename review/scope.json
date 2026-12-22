@@ -1,0 +1,6 @@
+{
+  "note": "Levels under review now. Others are shown as paused and are not audited until this list changes. CMA starts with Foundation, the only level whose modules and study material are recorded so far (syllabus/cma.json). Add \"Intermediate\" and \"Final\" here when their review opens.",
+  "active": [
+    "Foundation"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "note": "The columns of a reviewed item. Findings name the parameter they are about, so results can be compared across AI models and reviewers.",
+  "columns": [
+    { "name": "id", "meaning": "Permanent question ID. Never changed.", "editable": false },
+    { "name": "format", "meaning": "mcq today. Later formats get their own folder under content/.", "editable": false },
+    { "name": "level", "meaning": "Foundation, Intermediate or Final", "editable": false },
+    { "name": "subject", "meaning": "Paper name", "editable": false },
+    { "name": "section", "meaning": "Part of the paper, where it has parts", "editable": true },
+    { "name": "chapter", "meaning": "Module the question belongs to", "editable": true },
+    { "name": "unit", "meaning": "Unit inside the module", "editable": true },
+    { "name": "concept_id", "meaning": "Fixed concept tag", "editable": true },
+    { "name": "concept", "meaning": "The one idea under test", "editable": true },
+    { "name": "difficulty", "meaning": "1 Easy, 2 Medium, 3 Hard", "editable": true },
+    { "name": "stem", "meaning": "The question text", "editable": true },
+    { "name": "answer_kind", "meaning": "single or multi", "editable": false },
+    { "name": "options", "meaning": "Each has text, correct, why, and misconception on wrong options", "editable": true },
+    { "name": "solution", "meaning": "Full explanation in our own words", "editable": true },
+    { "name": "source_ref", "meaning": "ICMAI locator, for linking only", "editable": true },
+    { "name": "review_status", "meaning": "Status carried from the master dataset", "editable": false },
+    { "name": "source_file", "meaning": "Where the item lives in the master dataset", "editable": false }
+  ],
+  "audit_parameters": {
+    "stem": "Clear, unambiguous, stands alone, tests one idea",
+    "correct_answer": "The marked answer is right and no other option is defensible",
+    "distractors": "Wrong options are plausible, real mistakes",
+    "explanations": "The why on each option is correct and matches it",
+    "solution": "Complete, correct, agrees with the marked answer",
+    "conceptual_accuracy": "The academic content is right under the applicable law or standard",
+    "difficulty": "The Easy, Medium or Hard label fits the question",
+    "concept_tag": "The concept tag fits what is actually tested",
+    "chapter_unit": "The question sits in the right module and unit",
+    "syllabus_fit": "Inside the syllabus and depth for this level",
+    "currency": "Law, rates and standards are current for the applicable exam",
+    "language": "Grammar, wording and exam register"
+  }
+}

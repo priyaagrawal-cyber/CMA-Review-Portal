@@ -1,0 +1,5 @@
+{
+  "note": "Where the Drive copies of ICMAI study material live on this machine. Files are saved under <drive_root>/<Level>/<Paper name>/<file name from the ICMAI link>. Set the REVIEW_DRIVE_ROOT environment variable to override on a machine where Drive has a different letter. When a file is not there, the tools fetch it from ICMAI's link and keep a copy in materials/cache/ (not in Git).",
+  "drive_root": "G:/My Drive/CMA Project AI 2026/10 ICMAI study material",
+  "max_material_chars": 600000
+}

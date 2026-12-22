@@ -1,0 +1,24 @@
+{
+  "note": "Who works on the CMA review. The people are still to be named by the owner: add each with a short id, which appears on their rulings and commits. On the hosted portal the same people are added on the Team page.",
+  "people": [],
+  "auditors": [
+    {
+      "id": "claude",
+      "kind": "ai",
+      "how": "Claude Code agent on the Academic Lead's laptop",
+      "stage": "first audit, re-audits"
+    },
+    {
+      "id": "gemini",
+      "kind": "ai",
+      "how": "Gemini in the browser, from the browser pack",
+      "stage": "second audit"
+    },
+    {
+      "id": "gpt",
+      "kind": "ai",
+      "how": "ChatGPT in the browser",
+      "stage": "resolver: rules what is not a judgement call and corrects the questions"
+    }
+  ]
+}

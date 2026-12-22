@@ -1,0 +1,15 @@
+node_modules
+dist/
+.env
+.env.*
+Thumbs.db
+.DS_Store
+.vscode/
+.claude/
+review/rounds/*/material/
+dist/
+materials/cache/
+review/rounds/*/browser/
+var/
+dist.next/
+dist.old/

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · Academic review</title>
+<style>
+body{margin:0;background:#f4f6f9;color:#1d2733;font:15px/1.5 Inter,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.box{background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:28px 30px;max-width:420px;width:92%}
+h1{margin:0 0 4px;font-size:1.3rem}p{color:#4d5a69;margin:6px 0 16px}
+ul{list-style:none;padding:0;margin:0}li{margin:6px 0}
+a.u,button{display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #dde3ea;border-radius:8px;background:#fff;color:#1d2733;text-decoration:none;font:inherit;cursor:pointer}
+a.u:hover,button:hover{border-color:#5b7fa6}small{color:#7b8794}
+input{width:100%;padding:9px 12px;border:1px solid #dde3ea;border-radius:8px;font:inherit;margin:8px 0}
+.dev{border-left:3px solid #9a5b00;background:#fff4e0;padding:6px 10px;font-size:.85rem;margin-top:14px}
+</style></head>
+<body><div class="box">
+<h1>Academic review</h1>
+<p>Internal. Sign in with the Google account the owner added to the team.</p>
+<div id="google"></div>
+<div id="dev" hidden>
+  <ul id="users"></ul>
+  <form onsubmit="go(event)"><input id="email" type="email" placeholder="or type an email"><button type="submit">Sign in</button></form>
+  <div class="dev">Development sign-in: no password. This mode is for a laptop only; the hosted portal uses Google sign-in.</div>
+</div>
+<script>
+var MODE = "__MODE__", CLIENT_ID = "__CLIENT_ID__", USERS = __USERS__, OWNERS = __OWNERS__;
+var next = new URLSearchParams(location.search).get("next") || "/";
+function go(e){ e.preventDefault(); var v = document.getElementById("email").value.trim(); if (v) location.href = "/auth/dev?email=" + encodeURIComponent(v) + "&next=" + encodeURIComponent(next); }
+if (MODE === "dev") {
+  document.getElementById("dev").hidden = false;
+  var ul = document.getElementById("users");
+  var all = USERS.slice(); OWNERS.forEach(function(o){ if (!all.some(function(u){return u.email===o})) all.push({email:o, name:o, role:"owner"}); });
+  all.forEach(function(u){ var li = document.createElement("li"); var a = document.createElement("a"); a.className="u"; a.href = "/auth/dev?email=" + encodeURIComponent(u.email) + "&next=" + encodeURIComponent(next); a.innerHTML = "<b>" + u.name + "</b> <small>" + u.email + " · " + u.role + "</small>"; li.appendChild(a); ul.appendChild(li); });
+} else if (MODE === "google") {
+  var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+  s.onload = function(){ google.accounts.id.initialize({ client_id: CLIENT_ID, callback: function(r){ fetch("/auth/google", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({credential: r.credential})}).then(function(x){ return x.json().then(function(j){ if (x.ok) location.href = next; else document.getElementById("google").textContent = j.error || "Sign-in failed"; }); }); } }); google.accounts.id.renderButton(document.getElementById("google"), { theme: "outline", size: "large", width: 320 }); };
+  document.body.appendChild(s);
+} else {
+  document.getElementById("google").textContent = "Sign-in is handled by Google Cloud in front of this site. If you see this page, open the site's main address again.";
+}
+</script>
+</div></body></html>

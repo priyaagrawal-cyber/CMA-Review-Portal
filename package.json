@@ -1,0 +1,42 @@
+{
+  "name": "cma-academic-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal tool for reviewing academic content. Not the student site, not the master dataset.",
+  "scripts": {
+    "materials": "node tools/cma/materials.mjs",
+    "port": "node port/port-from-ca.mjs",
+    "validate": "node tools/validate.mjs",
+    "round": "node tools/make-round.mjs",
+    "stage": "node tools/stage-pack.mjs",
+    "browser": "node tools/pack-browser.mjs",
+    "ingest": "node tools/ingest.mjs",
+    "decide": "node tools/decide.mjs",
+    "ledger": "node tools/ledger.mjs",
+    "export": "node tools/export.mjs",
+    "changes": "node tools/changes.mjs",
+    "build": "node tools/build-site.mjs",
+    "serve": "node tools/serve.mjs",
+    "portal": "node server/app.mjs",
+    "audit:api": "node tools/audit-api.mjs",
+    "apply": "node tools/apply-decisions.mjs",
+    "videos:find": "node tools/videos/find.mjs",
+    "videos:status": "node tools/videos/find.mjs --status",
+    "videos:ingest": "node tools/videos/ingest.mjs",
+    "videos:sheet": "node tools/videos/sheet.mjs",
+    "videos:icsi": "node tools/videos/icsi.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@google-cloud/firestore": "^7.11.0",
+    "exceljs": "^4.4.0",
+    "pdf-parse": "^2.4.5"
+  }
+}

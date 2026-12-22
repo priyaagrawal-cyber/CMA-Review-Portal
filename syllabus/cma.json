@@ -1,0 +1,267 @@
+{
+ "course": "CMA",
+ "institute": "ICMAI",
+ "note": "ICMAI's papers and modules (Syllabus 2022), with the study-material PDF of each paper and the pages each module covers. ICMAI calls a chapter a Module. This list is where the review tools take the module names, the sections and the study-material links from (npm run materials). No ICMAI text is stored here. Foundation was read on 2026-12-17 for the lecture-video work in the CA review repository; Intermediate and Final are still to be added.",
+ "links_read_on": "2026-12-17",
+ "levels": [
+  {
+   "level": "Foundation",
+   "name": "CMA Foundation (Syllabus 2022)",
+   "page": "https://icmai.in/ClntStudents/StudyMaterials/1",
+   "papers": [
+    {
+     "paper": "1",
+     "title": "Fundamentals of Business Laws and Business Communication",
+     "pdf": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf",
+     "pdf_pages": 296,
+     "lessons": [
+      {
+       "no": 1,
+       "title": "Introduction",
+       "part": "Section A: Fundamentals of Business Laws",
+       "from": 9,
+       "to": 46,
+       "link": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf#page=9",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 2,
+       "title": "Indian Contracts Act, 1872",
+       "part": "Section A: Fundamentals of Business Laws",
+       "from": 47,
+       "to": 146,
+       "link": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf#page=47",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 3,
+       "title": "Sale of Goods Act, 1930",
+       "part": "Section A: Fundamentals of Business Laws",
+       "from": 147,
+       "to": 186,
+       "link": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf#page=147",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 4,
+       "title": "Negotiable Instruments Act, 1881",
+       "part": "Section A: Fundamentals of Business Laws",
+       "from": 187,
+       "to": 216,
+       "link": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf#page=187",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 5,
+       "title": "Business Communication",
+       "part": "Section B: Business Communication",
+       "from": 219,
+       "to": 296,
+       "link": "https://cdn.icmai.in/upload/students/Paper1_07042026.pdf#page=219",
+       "checked": "opening page read",
+       "section": "B"
+      }
+     ]
+    },
+    {
+     "paper": "2",
+     "title": "Fundamentals of Financial and Cost Accounting",
+     "pdf": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf",
+     "pdf_pages": 332,
+     "lessons": [
+      {
+       "no": 1,
+       "title": "Accounting Fundamentals",
+       "part": "Section A: Fundamentals of Financial Accounting",
+       "from": 9,
+       "to": 172,
+       "link": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf#page=9",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 2,
+       "title": "Accounting for Special Transactions",
+       "part": "Section A: Fundamentals of Financial Accounting",
+       "from": 173,
+       "to": 240,
+       "link": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf#page=173",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 3,
+       "title": "Preparation of Final Accounts",
+       "part": "Section A: Fundamentals of Financial Accounting",
+       "from": 241,
+       "to": 290,
+       "link": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf#page=241",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 4,
+       "title": "Fundamentals of Cost Accounting",
+       "part": "Section B: Fundamentals of Cost Accounting",
+       "from": 293,
+       "to": 332,
+       "link": "https://cdn.icmai.in/upload/students/Paper2_07042026.pdf#page=293",
+       "checked": "opening page read",
+       "section": "B"
+      }
+     ]
+    },
+    {
+     "paper": "3",
+     "title": "Fundamentals of Business Mathematics and Statistics",
+     "pdf": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf",
+     "pdf_pages": 488,
+     "lessons": [
+      {
+       "no": 1,
+       "title": "Arithmetic",
+       "part": "Section A: Fundamentals of Business Mathematics",
+       "from": 9,
+       "to": 96,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=9",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 2,
+       "title": "Algebra",
+       "part": "Section A: Fundamentals of Business Mathematics",
+       "from": 97,
+       "to": 196,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=97",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 3,
+       "title": "Calculus - Application in Business",
+       "part": "Section A: Fundamentals of Business Mathematics",
+       "from": 197,
+       "to": 256,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=197",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 4,
+       "title": "Statistical Representation of Data",
+       "part": "Section B: Fundamentals of Business Statistics",
+       "from": 259,
+       "to": 292,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=259",
+       "checked": "opening page read",
+       "section": "B"
+      },
+      {
+       "no": 5,
+       "title": "Measures of Central Tendency and Dispersion",
+       "part": "Section B: Fundamentals of Business Statistics",
+       "from": 293,
+       "to": 372,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=293",
+       "checked": "opening page read",
+       "section": "B"
+      },
+      {
+       "no": 6,
+       "title": "Correlation and Regression",
+       "part": "Section B: Fundamentals of Business Statistics",
+       "from": 373,
+       "to": 418,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=373",
+       "checked": "opening page read",
+       "section": "B"
+      },
+      {
+       "no": 7,
+       "title": "Probability",
+       "part": "Section B: Fundamentals of Business Statistics",
+       "from": 419,
+       "to": 450,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=419",
+       "checked": "opening page read",
+       "section": "B"
+      },
+      {
+       "no": 8,
+       "title": "Index Numbers and Time Series",
+       "part": "Section B: Fundamentals of Business Statistics",
+       "from": 451,
+       "to": 488,
+       "link": "https://cdn.icmai.in/upload/students/Paper3_07042026.pdf#page=451",
+       "checked": "opening page read",
+       "section": "B"
+      }
+     ]
+    },
+    {
+     "paper": "4",
+     "title": "Fundamentals of Business Economics and Management",
+     "pdf": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf",
+     "pdf_pages": 336,
+     "lessons": [
+      {
+       "no": 1,
+       "title": "Basic Concepts",
+       "part": "Section A: Fundamentals of Business Economics",
+       "from": 9,
+       "to": 96,
+       "link": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf#page=9",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 2,
+       "title": "Forms of Market",
+       "part": "Section A: Fundamentals of Business Economics",
+       "from": 97,
+       "to": 122,
+       "link": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf#page=97",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 3,
+       "title": "Money and Banking",
+       "part": "Section A: Fundamentals of Business Economics",
+       "from": 123,
+       "to": 166,
+       "link": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf#page=123",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 4,
+       "title": "Economic and Business Environment",
+       "part": "Section A: Fundamentals of Business Economics",
+       "from": 167,
+       "to": 184,
+       "link": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf#page=167",
+       "checked": "opening page read",
+       "section": "A"
+      },
+      {
+       "no": 5,
+       "title": "Fundamentals of Management",
+       "part": "Section B: Fundamentals of Management",
+       "from": 187,
+       "to": 336,
+       "link": "https://cdn.icmai.in/upload/students/Paper4_07042026.pdf#page=187",
+       "checked": "opening page read",
+       "section": "B"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
