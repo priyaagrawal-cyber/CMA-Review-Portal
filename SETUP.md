@@ -10,7 +10,7 @@ There are two parts. Part A is about ten minutes and is all that is needed. Part
 
 The CMA portal becomes a second service, `cma-academic-review`, next to `ca-academic-review`. The two never mix:
 
-- its own GitHub repository;
+- its own GitHub repository (`priyaagrawal-cyber/cma-review-portal`);
 - its own web address and its own list of who may sign in;
 - its own team list, assignments and action log (kept under names starting `cma_` in the same database);
 - its own sign-in secret and its own GitHub token.
@@ -19,10 +19,10 @@ It shares only what is safe to share: the project, the billing, and the three mo
 
 ### 1. GitHub (3 minutes)
 
-1. Sign in to GitHub as `priyaagrawal-cyber`. Create a new repository named **`cma-academic-review`**: **Private**, with no README, no .gitignore and no licence (it must be empty).
+1. Sign in to GitHub as `priyaagrawal-cyber`. Create a new repository: **Private**, with no README, no .gitignore and no licence (it must be empty). Done on 25 Dec 2026: the repository is **`cma-review-portal`**. (The hosted service keeps the name `cma-academic-review`; the two names need not match.)
 2. In that repository: Settings → Collaborators → Add people → **`capranay`** (the GitHub login on the laptop that holds the folder), so the folder can be pushed. Add anyone else who will work from a laptop.
 3. Settings → Branches: protect `main` against force-push and deletion. Leave "require pull request" off: the portal commits straight to main.
-4. Make a token for the portal: your profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: **only `cma-academic-review`**. Permissions: Contents, **Read and write**. Copy the token; it is needed in step 2.1.
+4. Make a token for the portal: your profile picture → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: **only `cma-review-portal`**. Permissions: Contents, **Read and write**. Copy the token; it is needed in step 2.1.
 
 ### 2. Google Cloud, in the CA portal's project (4 minutes)
 
