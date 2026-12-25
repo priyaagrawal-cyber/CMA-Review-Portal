@@ -34,12 +34,7 @@ export const SKIP = [
   "tools/import-ca-videos.mjs",
   "tools/import-features.mjs",
   // Writers' briefs for particular CA papers and editions. CMA's briefs are in prompts/cma/.
-  "prompts/refresh-brief-final-afm.md",
-  "prompts/refresh-brief-intermediate-fm.md",
-  "prompts/writer-brief-final-2027.md",
-  "prompts/writer-brief-final-ibs-2027.md",
-  "prompts/writer-brief-intermediate-2027.md",
-  "prompts/writer-brief-latest-edition.md",
+  /^prompts\/(writer|refresh)-brief-/,
 ];
 
 // ---- 3. Exact pieces replaced ---------------------------------------------------------------
@@ -62,28 +57,11 @@ export const EDITS = {
       "String(chapter || \"\").replace(/^(?:Module|Chapter)\\s+\\d+\\s*[:.-]?\\s*/i, \"\")",
     ],
     // ICMAI numbers a paper's modules straight through its sections, so no section starts again at 1.
-    [
-      `export const SECTION_OFFSET = {
-  "Intermediate|Corporate and Other Laws|II": 12,
-  "Intermediate|Taxation|B": 9,
-  "Intermediate|Financial Management and Strategic Management|B": 9,
-  "Final|Indirect Tax Laws|II": 24,
-};`,
-      "export const SECTION_OFFSET = {};",
-    ],
+    [/export const SECTION_OFFSET = \{[\s\S]*?\n\};/, "export const SECTION_OFFSET = {};"],
     // ICMAI's own section names (Syllabus 2022 study material, read 17 Dec 2026). Foundation only so
     // far: add Intermediate and Final when their study material is recorded.
     [
-      `export const SECTION_NAMES = {
-  "Intermediate|Corporate and Other Laws|I": ["Part I", "Company Law and Limited Liability Partnership Law"],
-  "Intermediate|Corporate and Other Laws|II": ["Part II", "Other Laws"],
-  "Intermediate|Taxation|A": ["Section A", "Income-tax Law"],
-  "Intermediate|Taxation|B": ["Section B", "Goods and Services Tax"],
-  "Intermediate|Financial Management and Strategic Management|A": ["Section A", "Financial Management"],
-  "Intermediate|Financial Management and Strategic Management|B": ["Section B", "Strategic Management"],
-  "Final|Indirect Tax Laws|I": ["Part I", "Goods and Services Tax"],
-  "Final|Indirect Tax Laws|II": ["Part II", "Customs & FTP"],
-};`,
+      /export const SECTION_NAMES = \{[\s\S]*?\n\};/,
       `export const SECTION_NAMES = {
   "Foundation|Fundamentals of Business Laws and Business Communication|A": ["Section A", "Fundamentals of Business Laws"],
   "Foundation|Fundamentals of Business Laws and Business Communication|B": ["Section B", "Business Communication"],
@@ -181,6 +159,13 @@ export const EDITS = {
     ["the Google account Priya added to the team", "the Google account the owner added to the team"],
   ],
 
+  "server/store.mjs": [
+    // DB_PREFIX keeps this portal's team list, assignments and log apart from another portal's in
+    // the same Google Cloud project (the hosted CMA portal runs with DB_PREFIX=cma_).
+    ["  constructor(db) { this.db = db; }", "  constructor(db, prefix = \"\") { this.db = prefix ? { collection: (col) => db.collection(prefix + col) } : db; }"],
+    ["    return new FirestoreStore(db);", "    return new FirestoreStore(db, process.env.DB_PREFIX || \"\");"],
+  ],
+
   "server/git.mjs": [
     ['"user.email", "portal@ca-academic-review"', '"user.email", "portal@cma-academic-review"'],
     ['"user.email=portal@ca-academic-review"', '"user.email=portal@cma-academic-review"'],
@@ -188,6 +173,9 @@ export const EDITS = {
 
   ".github/workflows/deploy.yml": [
     ["gcloud run deploy ca-academic-review \\", "gcloud run deploy cma-academic-review \\"],
+    // Its own rows in the database and its own two secrets, so it can sit beside the CA portal.
+    ['"^|^AUTH_MODE=iap|DB=firestore|', '"^|^AUTH_MODE=iap|DB=firestore|DB_PREFIX=cma_|'],
+    ['"SESSION_SECRET=review-session-secret:latest,GIT_TOKEN=review-git-token:latest,', '"SESSION_SECRET=cma-review-session-secret:latest,GIT_TOKEN=cma-review-git-token:latest,'],
   ],
 
   "docs/gemini-in-the-browser.md": [

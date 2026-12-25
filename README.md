@@ -54,4 +54,4 @@ npm run port -- --from "<CA Review folder>"    bring in the CA review's latest t
 
 ## Hosting
 
-`Dockerfile` and `.github/workflows/deploy.yml` build the portal from the repository and deploy it to Cloud Run on every push of code to `main`, behind Google sign-in. Steps in `SETUP.md`. Not hosted yet.
+`Dockerfile` and `.github/workflows/deploy.yml` build the portal from the repository and deploy it to Cloud Run on every push of code to `main`, behind Google sign-in. Steps in `SETUP.md`. Not hosted yet (25 Dec 2026): to go under the GitHub account `priyaagrawal-cyber` and the same Google Cloud account as the CA portal.

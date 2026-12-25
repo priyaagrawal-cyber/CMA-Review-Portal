@@ -5,7 +5,7 @@
 //   skip    papers the feature does not cover ("Level|paper")
 //   forCa   the page also has the For CMA list (points the AI marked for a CMA to rule on)
 export const FEATURES = [
-  { id: "sheets", title: "Formula and section sheets", sub: "Each module's sheet, ChatGPT's points and our decisions", noun: "sheet", forCa: true },
+  { id: "sheets", title: "Formula, Section Sheets & Glossaries", sub: "Each module's sheet, ChatGPT's points and our decisions", noun: "sheet", forCa: true },
   { id: "marks", title: "How to get these marks", sub: "One practice question per module, point by point", noun: "question", forCa: true },
   { id: "past", title: "Past ICMAI questions", sub: "What ICMAI asked from each module, with marks", noun: "list", forCa: true },
 ];

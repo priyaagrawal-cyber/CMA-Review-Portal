@@ -37,7 +37,7 @@ class FileStore {
 }
 
 class FirestoreStore {
-  constructor(db) { this.db = db; }
+  constructor(db, prefix = "") { this.db = prefix ? { collection: (col) => db.collection(prefix + col) } : db; }
   async get(col, id) { const s = await this.db.collection(col).doc(id).get(); return s.exists ? s.data() : null; }
   async put(col, id, doc) { const d = { id, ...doc }; await this.db.collection(col).doc(id).set(d); return d; }
   async del(col, id) { await this.db.collection(col).doc(id).delete(); }
@@ -53,7 +53,7 @@ export async function openStore({ varDir }) {
   if ((process.env.DB || "file") === "firestore") {
     const { Firestore } = await import("@google-cloud/firestore");
     const db = new Firestore({ projectId: process.env.GOOGLE_CLOUD_PROJECT || undefined, ignoreUndefinedProperties: true });
-    return new FirestoreStore(db);
+    return new FirestoreStore(db, process.env.DB_PREFIX || "");
   }
   return new FileStore(varDir);
 }

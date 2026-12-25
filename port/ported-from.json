@@ -1,8 +1,8 @@
 {
  "note": "Written by port/port-from-ca.mjs. The CA review portal commit this repository's code was last ported from.",
- "ca_commit": "32b3cfe01e39f45077a8320aaa145c6b6467d3e9",
- "ca_commit_date": "2026-12-22T11:30:55Z",
- "ported_on": "2026-12-22",
+ "ca_commit": "8de7b63726f97aa1a4844885791a450739860af9",
+ "ca_commit_date": "2026-12-23T16:25:56+05:30",
+ "ported_on": "2026-12-25",
  "files": [
   ".dockerignore",
   ".gitattributes",
@@ -64,6 +64,7 @@
   "tools/relocate.mjs",
   "tools/resolver.mjs",
   "tools/serve.mjs",
+  "tools/sheet-categories.mjs",
   "tools/stage-pack.mjs",
   "tools/status.mjs",
   "tools/validate.mjs",

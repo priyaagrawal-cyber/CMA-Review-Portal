@@ -33,7 +33,7 @@ if (!FROM || !existsSync(join(FROM, ".git"))) { console.error('Give the CA revie
 const git = (...a) => execFileSync("git", ["-C", FROM, ...a], { encoding: "buffer", maxBuffer: 1 << 28 });
 const commit = git("rev-parse", REF).toString().trim();
 const files = git("ls-tree", "-r", "--name-only", "-z", REF, "--", ...PATHS).toString().split("\0").filter(Boolean)
-  .filter((f) => !SKIP.includes(f) && !OWN.some((re) => re.test(f)));
+  .filter((f) => !SKIP.some((s) => (s instanceof RegExp ? s.test(f) : s === f)) && !OWN.some((re) => re.test(f)));
 
 // ---- the wording rules -----------------------------------------------------------------------
 const ws = (c) => c !== null && /\s/.test(c);

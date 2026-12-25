@@ -58,6 +58,6 @@ jobs:
             --min-instances 0 --max-instances 1 \
             --memory 4Gi --cpu 1 --timeout 3600 \
             --no-cpu-throttling \
-            --set-env-vars "^|^AUTH_MODE=iap|DB=firestore|GOOGLE_CLOUD_PROJECT=${{ vars.GCP_PROJECT }}|OWNER_EMAILS=${{ vars.OWNER_EMAILS }}|GIT_REMOTE=https://github.com/${{ github.repository }}.git|AUDIT_MODEL=${{ vars.AUDIT_MODEL || 'claude-opus-5-5' }}" \
-            --set-secrets "SESSION_SECRET=review-session-secret:latest,GIT_TOKEN=review-git-token:latest,ANTHROPIC_API_KEY=review-anthropic-key:latest" \
+            --set-env-vars "^|^AUTH_MODE=iap|DB=firestore|DB_PREFIX=cma_|GOOGLE_CLOUD_PROJECT=${{ vars.GCP_PROJECT }}|OWNER_EMAILS=${{ vars.OWNER_EMAILS }}|GIT_REMOTE=https://github.com/${{ github.repository }}.git|AUDIT_MODEL=${{ vars.AUDIT_MODEL || 'claude-opus-5-5' }}" \
+            --set-secrets "SESSION_SECRET=cma-review-session-secret:latest,GIT_TOKEN=cma-review-git-token:latest,ANTHROPIC_API_KEY=review-anthropic-key:latest" \
             --quiet
